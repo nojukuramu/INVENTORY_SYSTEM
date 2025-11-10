@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory List - Inventory System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📋 Inventory List</h2>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 200px;">
+            <input type="text" id="filter-input" placeholder="Filter items...">
+        </div>
+        <div>
+            <button class="btn" id="refresh-btn">🔄 Refresh</button>
+            <button class="btn btn-secondary" id="export-btn">📥 Export CSV</button>
+        </div>
+    </div>
+
+    <div id="inventory-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: #667eea;" id="total-items">0</div>
+            <div style="color: #666;">Total Items</div>
+        </div>
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: #28a745;" id="total-value">$0.00</div>
+            <div style="color: #666;">Total Value</div>
+        </div>
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: #ffc107;" id="low-stock">0</div>
+            <div style="color: #666;">Low Stock Items</div>
+        </div>
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: #dc3545;" id="out-of-stock">0</div>
+            <div style="color: #666;">Out of Stock</div>
+        </div>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading inventory...</p>
+    </div>
+
+    <div id="inventory-table"></div>
+
+    <div id="pagination" style="margin-top: 20px; text-align: center; display: none;">
+        <button class="btn btn-secondary" id="prev-btn" disabled>Previous</button>
+        <span id="page-info" style="margin: 0 15px; font-weight: bold;"></span>
+        <button class="btn btn-secondary" id="next-btn">Next</button>
+    </div>
+</div>
+
+<!-- Quick Edit Modal -->
+<div id="quick-edit-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+    <div class="card" style="max-width: 500px; margin: 20px; max-height: 90vh; overflow-y: auto;">
+        <h3>Quick Edit</h3>
+        <div class="form-group">
+            <label>Barcode ID</label>
+            <input type="text" id="modal-barcode" readonly style="background: #f0f0f0;">
+        </div>
+        <div class="form-group">
+            <label for="modal-name">Name</label>
+            <input type="text" id="modal-name">
+        </div>
+        <div class="form-group">
+            <label for="modal-price">Price</label>
+            <input type="number" id="modal-price" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+            <label for="modal-stock">Stock</label>
+            <input type="number" id="modal-stock" min="0">
+        </div>
+        <div>
+            <button class="btn btn-success" id="modal-save">Save</button>
+            <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{{ url_for('static', filename='js/pages/inventory.js') }}"></script>
+{% endblock %}

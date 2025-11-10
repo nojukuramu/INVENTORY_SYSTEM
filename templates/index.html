@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Scan Item - Inventory System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>🔍 Scan Barcode</h2>
+    
+    <div class="form-group">
+        <label>
+            <input type="radio" name="input-method" value="camera" checked> Camera Scanner
+        </label>
+        <label style="margin-left: 20px;">
+            <input type="radio" name="input-method" value="manual"> Manual Input
+        </label>
+    </div>
+
+    <!-- Camera Scanner -->
+    <div id="camera-section">
+        <div class="scanner-container">
+            <div id="scanner-video"></div>
+            <div class="scanner-overlay"></div>
+        </div>
+        <div style="text-align: center; margin-top: 15px;">
+            <button class="btn" id="start-scanner">Start Scanner</button>
+            <button class="btn btn-secondary" id="stop-scanner" style="display: none;">Stop Scanner</button>
+        </div>
+    </div>
+
+    <!-- Manual Input -->
+    <div id="manual-section" style="display: none;">
+        <div class="form-group">
+            <label for="barcode-input">Barcode ID</label>
+            <input type="text" id="barcode-input" placeholder="Enter barcode ID">
+        </div>
+        <button class="btn" id="lookup-btn">Lookup Item</button>
+    </div>
+
+    <!-- Search by Name -->
+    <div style="margin-top: 30px;">
+        <h3>Or Search by Name</h3>
+        <div class="form-group">
+            <label for="search-input">Item Name</label>
+            <input type="text" id="search-input" placeholder="Search for item...">
+        </div>
+        <button class="btn btn-secondary" id="search-btn">Search</button>
+    </div>
+
+    <!-- Search Results -->
+    <div id="search-results" style="display: none; margin-top: 20px;">
+        <h3>Search Results</h3>
+        <div id="results-list"></div>
+    </div>
+
+    <!-- Item Display -->
+    <div id="item-display" style="display: none;">
+        <div class="item-display">
+            <h3>Item Details</h3>
+            <div class="price-display" id="item-price">$0.00</div>
+            <div class="item-detail">
+                <label>Barcode:</label>
+                <span id="item-barcode"></span>
+            </div>
+            <div class="item-detail">
+                <label>Name:</label>
+                <span id="item-name"></span>
+            </div>
+            <div class="item-detail">
+                <label>Stock:</label>
+                <span id="item-stock"></span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js"></script>
+<script type="module" src="{{ url_for('static', filename='js/pages/index.js') }}"></script>
+{% endblock %}

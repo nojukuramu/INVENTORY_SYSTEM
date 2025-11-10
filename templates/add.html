@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Add Item - Inventory System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>➕ Add New Item</h2>
+    
+    <div class="form-group">
+        <label>
+            <input type="radio" name="barcode-method" value="camera" checked> Scan Barcode
+        </label>
+        <label style="margin-left: 20px;">
+            <input type="radio" name="barcode-method" value="manual"> Enter Manually
+        </label>
+    </div>
+
+    <!-- Camera Scanner -->
+    <div id="camera-section">
+        <div class="scanner-container">
+            <div id="scanner-video"></div>
+            <div class="scanner-overlay"></div>
+        </div>
+        <div style="text-align: center; margin-top: 15px;">
+            <button class="btn" id="start-scanner">Start Scanner</button>
+            <button class="btn btn-secondary" id="stop-scanner" style="display: none;">Stop Scanner</button>
+        </div>
+    </div>
+
+    <form id="add-form" style="margin-top: 30px;">
+        <div class="form-group">
+            <label for="barcode">Barcode ID *</label>
+            <input type="text" id="barcode" name="barcode" required>
+            <small>Required - Unique identifier for the item</small>
+        </div>
+
+        <div class="form-group">
+            <label for="name">Item Name</label>
+            <input type="text" id="name" name="name">
+            <small>Optional - Product name or description</small>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price *</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" required>
+            <small>Required - Item price</small>
+        </div>
+
+        <div class="form-group">
+            <label for="stock">Stock Quantity</label>
+            <input type="number" id="stock" name="stock" min="0" value="0">
+            <small>Optional - Initial stock quantity (default: 0)</small>
+        </div>
+
+        <button type="submit" class="btn">Add Item</button>
+        <button type="button" class="btn btn-secondary" id="reset-btn">Reset Form</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js"></script>
+<script type="module" src="{{ url_for('static', filename='js/pages/add.js') }}"></script>
+{% endblock %}

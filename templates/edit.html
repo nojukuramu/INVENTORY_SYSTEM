@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Item - Inventory System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>✏️ Edit Item</h2>
+    
+    <div class="form-group">
+        <label>Find Item to Edit</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="search-barcode" placeholder="Enter barcode or search name..." style="flex: 1;">
+            <button class="btn" id="search-btn">Search</button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>
+            <input type="radio" name="find-method" value="manual" checked> Manual Search
+        </label>
+        <label style="margin-left: 20px;">
+            <input type="radio" name="find-method" value="camera"> Scan Barcode
+        </label>
+    </div>
+
+    <!-- Camera Scanner -->
+    <div id="camera-section" style="display: none;">
+        <div class="scanner-container">
+            <div id="scanner-video"></div>
+            <div class="scanner-overlay"></div>
+        </div>
+        <div style="text-align: center; margin-top: 15px;">
+            <button class="btn" id="start-scanner">Start Scanner</button>
+            <button class="btn btn-secondary" id="stop-scanner" style="display: none;">Stop Scanner</button>
+        </div>
+    </div>
+
+    <!-- Search Results -->
+    <div id="search-results" style="display: none; margin-top: 20px;">
+        <h3>Search Results</h3>
+        <div id="results-list"></div>
+    </div>
+
+    <!-- Edit Form -->
+    <div id="edit-section" style="display: none; margin-top: 30px;">
+        <h3>Edit Item Details</h3>
+        <form id="edit-form">
+            <div class="form-group">
+                <label>Barcode ID</label>
+                <input type="text" id="edit-barcode" readonly style="background: #f0f0f0;">
+            </div>
+
+            <div class="form-group">
+                <label for="edit-name">Item Name</label>
+                <input type="text" id="edit-name" name="name">
+            </div>
+
+            <div class="form-group">
+                <label for="edit-price">Price</label>
+                <input type="number" id="edit-price" name="price" step="0.01" min="0">
+            </div>
+
+            <div class="form-group">
+                <label for="edit-stock">Stock Quantity</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button type="button" class="btn btn-secondary btn-small" id="decrease-stock">-10</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="decrease-stock-1">-1</button>
+                    <input type="number" id="edit-stock" name="stock" min="0" style="flex: 1;">
+                    <button type="button" class="btn btn-secondary btn-small" id="increase-stock-1">+1</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="increase-stock">+10</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="delete-btn" style="float: right;">Delete Item</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js"></script>
+<script type="module" src="{{ url_for('static', filename='js/pages/edit.js') }}"></script>
+{% endblock %}
